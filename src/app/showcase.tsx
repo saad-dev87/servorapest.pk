@@ -1,0 +1,320 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
+import { Brand, WhatsAppIcon } from "./brand";
+import { call, categories, phone, whatsapp } from "./business";
+
+const links = [
+  ["Home", "home"],
+  ["Services", "services"],
+  ["Why Servora", "why"],
+  ["FAQs", "faqs"],
+  ["Contact", "contact"],
+];
+
+const slides = [
+  {
+    image: "villa",
+    heading: "Protect what",
+    accent: "matters most.",
+    description:
+      "Professional pest control and property care for homes and businesses in Rawalpindi and Islamabad.",
+  },
+  {
+    image: "inspection",
+    heading: "Stop termites",
+    accent: "at the source.",
+    description:
+      "Explore pre-construction and post-construction termite treatment for your property.",
+    service: "Termite control",
+  },
+  {
+    image: "rooftop",
+    heading: "A roof ready",
+    accent: "for summer.",
+    description:
+      "Find out how heat proofing can help keep rooms beneath a sun-exposed roof cooler.",
+    service: "Roof heat proofing",
+  },
+];
+
+export function Showcase() {
+  const [slide, setSlide] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const [dropdown, setDropdown] = useState(false);
+  const [active, setActive] = useState("home");
+  const [category, setCategory] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const current = slides[slide];
+  const group = category === null ? null : categories[category];
+
+  function closeMenu() {
+    setMenu(false);
+    setDropdown(false);
+  }
+
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) closeMenu();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMenu();
+    }
+    function trackSection() {
+      const visible = links.filter(
+        ([, id]) =>
+          (document.getElementById(id)?.getBoundingClientRect().top ??
+            Infinity) <= 145,
+      );
+      setActive(visible.at(-1)?.[1] ?? "home");
+    }
+    trackSection();
+    window.addEventListener("scroll", trackSection, { passive: true });
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("scroll", trackSection);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  function showServices(index: number | null) {
+    closeMenu();
+    setCategory(index);
+    dialog.current?.showModal();
+  }
+
+  return (
+    <>
+      <header
+        ref={header}
+        onBlur={(event) => {
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          )
+            closeMenu();
+        }}
+      >
+        <div className="wrap bar">
+          <Brand onClick={closeMenu} />
+          <nav aria-label="Main navigation" className={menu ? "expanded" : ""}>
+            {links.map(([label, id]) => (
+              <div key={id} className={active === id ? "active" : ""}>
+                {id === "services" ? (
+                  <>
+                    <button
+                      aria-expanded={dropdown}
+                      onClick={() => setDropdown(!dropdown)}
+                    >
+                      Services <ChevronDown size={15} />
+                    </button>
+                    {dropdown && (
+                      <div className="dropdown">
+                        <a href="#services" onClick={closeMenu}>
+                          Explore all services <ArrowRight size={16} />
+                        </a>
+                        {categories.map((item, index) => (
+                          <button
+                            key={item.title}
+                            onClick={() => showServices(index)}
+                          >
+                            {item.title}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <a href={"#" + id} onClick={closeMenu}>
+                    {label}
+                  </a>
+                )}
+              </div>
+            ))}
+          </nav>
+          <a href={call} className="btn green phone">
+            <Phone size={17} /> {phone}
+          </a>
+          <button
+            aria-label="Toggle navigation"
+            aria-expanded={menu}
+            className="hamburger"
+            onClick={() => {
+              setMenu(!menu);
+              setDropdown(false);
+            }}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+      <section className="hero" aria-label="Featured services">
+        <Image
+          key={current.image}
+          className="scene"
+          src={"/" + current.image + ".webp"}
+          fill
+          sizes="100vw"
+          alt=""
+          preload={slide === 0}
+          loading={slide ? "eager" : undefined}
+          unoptimized
+        />
+        <div className="wrap heroInner">
+          <div className="location">
+            <MapPin size={18} /> Rawalpindi &amp; Islamabad
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h1>
+              {current.heading}
+              <em>{current.accent}</em>
+            </h1>
+            <p>{current.description}</p>
+          </div>
+          <div className="actions">
+            <a
+              className="btn gold"
+              href="#contact"
+              onClick={() => chooseService(current.service)}
+            >
+              Book Free Inspection <ArrowUpRight size={20} />
+            </a>
+            <a
+              className="btn outline"
+              href={whatsapp()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon /> WhatsApp Us
+            </a>
+          </div>
+          <div className="controls">
+            <span>0{slide + 1}</span>
+            <span className="track">
+              <i style={{ width: ((slide + 1) / slides.length) * 100 + "%" }} />
+            </span>
+            <span>0{slides.length}</span>
+            <button
+              onClick={() =>
+                setSlide((slide + slides.length - 1) % slides.length)
+              }
+              aria-label="Previous slide"
+            >
+              <ArrowLeft />
+            </button>
+            <button
+              onClick={() => setSlide((slide + 1) % slides.length)}
+              aria-label="Next slide"
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="services" className="wrap space">
+        <div className="sectionHead">
+          <div>
+            <p className="label">What we do</p>
+            <h2>Our services</h2>
+          </div>
+          <button className="textLink" onClick={() => showServices(null)}>
+            View all services <ArrowUpRight size={19} />
+          </button>
+        </div>
+        <div className="cards">
+          {categories.map((item, index) => (
+            <button
+              key={item.title}
+              className="card"
+              onClick={() => showServices(index)}
+            >
+              <Image
+                width={756}
+                height={494}
+                src={"/" + item.image + ".webp"}
+                alt=""
+                unoptimized
+              />
+              <span>
+                {item.title} <ArrowUpRight />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <dialog
+        ref={dialog}
+        aria-labelledby="service-title"
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="sheet">
+          <button
+            className="close"
+            aria-label="Close services"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+          <p className="label">Free inspection</p>
+          <h2 id="service-title">{group?.title ?? "All services"}</h2>
+          <p>
+            {group?.details ??
+              "Choose a service to start your inspection request."}
+          </p>
+          {(group ? [group] : categories).map((item) => (
+            <div key={item.title}>
+              {!group && <h3>{item.title}</h3>}
+              {item.options.map((option) => (
+                <a
+                  key={option}
+                  href="#contact"
+                  onClick={() => {
+                    dialog.current?.close();
+                    chooseService(option);
+                  }}
+                >
+                  {option} <ArrowRight size={18} />
+                </a>
+              ))}
+            </div>
+          ))}
+          {group && (
+            <button
+              className="textLink"
+              onClick={() => {
+                setCategory(null);
+                dialog.current?.scrollTo(0, 0);
+              }}
+            >
+              View all services
+            </button>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+export function chooseService(service?: string) {
+  const select = document.querySelector<HTMLSelectElement>("#service");
+  if (select && service) {
+    select.value = service;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
