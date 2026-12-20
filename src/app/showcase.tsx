@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -13,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Brand, WhatsAppIcon } from "./brand";
-import { call, categories, phone, whatsapp } from "./business";
+import { call, categories, phone, serviceSlug, whatsapp } from "./business";
 
 const links = [
   ["Home", "home"],
@@ -49,11 +50,11 @@ const slides = [
   },
 ];
 
-export function Showcase() {
+export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
   const [slide, setSlide] = useState(0);
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState(false);
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState(servicePage ? "services" : "home");
   const [category, setCategory] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -78,7 +79,7 @@ export function Showcase() {
           (document.getElementById(id)?.getBoundingClientRect().top ??
             Infinity) <= 145,
       );
-      setActive(visible.at(-1)?.[1] ?? "home");
+      setActive(visible.at(-1)?.[1] ?? (servicePage ? "services" : "home"));
     }
     trackSection();
     window.addEventListener("scroll", trackSection, { passive: true });
@@ -89,7 +90,7 @@ export function Showcase() {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, []);
+  }, [servicePage]);
 
   function showServices(index: number | null) {
     closeMenu();
@@ -124,9 +125,9 @@ export function Showcase() {
                     </button>
                     {dropdown && (
                       <div className="dropdown">
-                        <a href="#services" onClick={closeMenu}>
+                        <Link href="/#services" onClick={closeMenu}>
                           Explore all services <ArrowRight size={16} />
-                        </a>
+                        </Link>
                         {categories.map((item, index) => (
                           <button
                             key={item.title}
@@ -139,9 +140,12 @@ export function Showcase() {
                     )}
                   </>
                 ) : (
-                  <a href={"#" + id} onClick={closeMenu}>
+                  <Link
+                    href={(id === "home" || id === "why" ? "/#" : "#") + id}
+                    onClick={closeMenu}
+                  >
                     {label}
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}
@@ -162,100 +166,106 @@ export function Showcase() {
           </button>
         </div>
       </header>
-      <section className="hero" aria-label="Featured services">
-        <Image
-          key={current.image}
-          className="scene"
-          src={"/" + current.image + ".webp"}
-          fill
-          sizes="100vw"
-          alt=""
-          preload={slide === 0}
-          loading={slide ? "eager" : undefined}
-          unoptimized
-        />
-        <div className="wrap heroInner">
-          <div className="location">
-            <MapPin size={18} /> Rawalpindi &amp; Islamabad
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            <h1>
-              {current.heading}
-              <em>{current.accent}</em>
-            </h1>
-            <p>{current.description}</p>
-          </div>
-          <div className="actions">
-            <a
-              className="btn gold"
-              href="#contact"
-              onClick={() => chooseService(current.service)}
-            >
-              Book Free Inspection <ArrowUpRight size={20} />
-            </a>
-            <a
-              className="btn outline"
-              href={whatsapp()}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon /> WhatsApp Us
-            </a>
-          </div>
-          <div className="controls">
-            <span>0{slide + 1}</span>
-            <span className="track">
-              <i style={{ width: ((slide + 1) / slides.length) * 100 + "%" }} />
-            </span>
-            <span>0{slides.length}</span>
-            <button
-              onClick={() =>
-                setSlide((slide + slides.length - 1) % slides.length)
-              }
-              aria-label="Previous slide"
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              onClick={() => setSlide((slide + 1) % slides.length)}
-              aria-label="Next slide"
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
-      </section>
-      <section id="services" className="wrap space">
-        <div className="sectionHead">
-          <div>
-            <p className="label">What we do</p>
-            <h2>Our services</h2>
-          </div>
-          <button className="textLink" onClick={() => showServices(null)}>
-            View all services <ArrowUpRight size={19} />
-          </button>
-        </div>
-        <div className="cards">
-          {categories.map((item, index) => (
-            <button
-              key={item.title}
-              className="card"
-              onClick={() => showServices(index)}
-            >
-              <Image
-                width={756}
-                height={494}
-                src={"/" + item.image + ".webp"}
-                alt=""
-                unoptimized
-              />
-              <span>
-                {item.title} <ArrowUpRight />
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
+      {!servicePage && (
+        <>
+          <section className="hero" aria-label="Featured services">
+            <Image
+              key={current.image}
+              className="scene"
+              src={"/" + current.image + ".webp"}
+              fill
+              sizes="100vw"
+              alt=""
+              preload={slide === 0}
+              loading={slide ? "eager" : undefined}
+              unoptimized
+            />
+            <div className="wrap heroInner">
+              <div className="location">
+                <MapPin size={18} /> Rawalpindi &amp; Islamabad
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <h1>
+                  {current.heading}
+                  <em>{current.accent}</em>
+                </h1>
+                <p>{current.description}</p>
+              </div>
+              <div className="actions">
+                <a
+                  className="btn gold"
+                  href="#contact"
+                  onClick={() => chooseService(current.service)}
+                >
+                  Book Free Inspection <ArrowUpRight size={20} />
+                </a>
+                <a
+                  className="btn outline"
+                  href={whatsapp()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon /> WhatsApp Us
+                </a>
+              </div>
+              <div className="controls">
+                <span>0{slide + 1}</span>
+                <span className="track">
+                  <i
+                    style={{ width: ((slide + 1) / slides.length) * 100 + "%" }}
+                  />
+                </span>
+                <span>0{slides.length}</span>
+                <button
+                  onClick={() =>
+                    setSlide((slide + slides.length - 1) % slides.length)
+                  }
+                  aria-label="Previous slide"
+                >
+                  <ArrowLeft />
+                </button>
+                <button
+                  onClick={() => setSlide((slide + 1) % slides.length)}
+                  aria-label="Next slide"
+                >
+                  <ArrowRight />
+                </button>
+              </div>
+            </div>
+          </section>
+          <section id="services" className="wrap space">
+            <div className="sectionHead">
+              <div>
+                <p className="label">What we do</p>
+                <h2>Our services</h2>
+              </div>
+              <button className="textLink" onClick={() => showServices(null)}>
+                View all services <ArrowUpRight size={19} />
+              </button>
+            </div>
+            <div className="cards">
+              {categories.map((item, index) => (
+                <button
+                  key={item.title}
+                  className="card"
+                  onClick={() => showServices(index)}
+                >
+                  <Image
+                    width={756}
+                    height={494}
+                    src={"/" + item.image + ".webp"}
+                    alt=""
+                    unoptimized
+                  />
+                  <span>
+                    {item.title} <ArrowUpRight />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
       <dialog
         ref={dialog}
         aria-labelledby="service-title"
@@ -275,22 +285,31 @@ export function Showcase() {
           <h2 id="service-title">{group?.title ?? "All services"}</h2>
           <p>
             {group?.details ??
-              "Choose a service to start your inspection request."}
+              "Choose a service to see details or book a free inspection."}
           </p>
           {(group ? [group] : categories).map((item) => (
             <div key={item.title}>
               {!group && <h3>{item.title}</h3>}
               {item.options.map((option) => (
-                <a
-                  key={option}
-                  href="#contact"
-                  onClick={() => {
-                    dialog.current?.close();
-                    chooseService(option);
-                  }}
-                >
-                  {option} <ArrowRight size={18} />
-                </a>
+                <div className="serviceChoice" key={option}>
+                  <Link
+                    href={"/services/" + serviceSlug(option)}
+                    onClick={() => dialog.current?.close()}
+                  >
+                    {option} <ArrowRight size={16} />
+                  </Link>
+                  <a
+                    className="quickBook"
+                    aria-label={"Book " + option}
+                    href="#contact"
+                    onClick={() => {
+                      dialog.current?.close();
+                      chooseService(option);
+                    }}
+                  >
+                    Book
+                  </a>
+                </div>
               ))}
             </div>
           ))}

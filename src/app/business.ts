@@ -53,6 +53,17 @@ export const categories = [
       "Request cleaning for a residential or commercial water storage tank. Include its size and location if you know them.",
     options: ["Water tank cleaning"],
   },
-];
+] as const;
 
-export const services = categories.flatMap((category) => category.options);
+export const services = categories.map((category) => category.options).flat();
+export type Service = (typeof services)[number];
+
+export function serviceSlug(name: Service) {
+  return name.toLowerCase().replaceAll(" ", "-");
+}
+
+export function serviceWhatsApp(name: Service) {
+  return whatsapp(
+    "Hello SERVORA, I’d like a free inspection for " + name.toLowerCase() + ".",
+  );
+}

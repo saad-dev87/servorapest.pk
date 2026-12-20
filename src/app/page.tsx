@@ -1,16 +1,7 @@
 import Image from "next/image";
-import {
-  House,
-  ClipboardCheck,
-  MapPin,
-  Mail,
-  Phone,
-  Plus,
-  ArrowUp,
-} from "lucide-react";
-import { Brand, WhatsAppIcon } from "./brand";
-import { call, email, phone, whatsapp } from "./business";
-import { Enquiry, TermiteLink } from "./enquiry";
+import { House, ClipboardCheck, MapPin, Plus } from "lucide-react";
+import { Contact, Footer } from "./contact";
+import { TermiteLink } from "./enquiry";
 import { Showcase } from "./showcase";
 
 const questions = [
@@ -114,43 +105,9 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section id="contact">
-          <div className="wrap space split">
-            <div>
-              <p className="label">Contact Servora</p>
-              <h2>
-                Book a free <em>inspection.</em>
-              </h2>
-              <a href={call}>
-                <Phone />
-                {phone}
-              </a>
-              <a href={"mailto:" + email}>
-                <Mail />
-                {email}
-              </a>
-            </div>
-            <Enquiry />
-          </div>
-        </section>
+        <Contact />
       </main>
-      <footer className="wrap">
-        <Brand />
-        <span>Pest control &amp; property care</span>
-        <a href="#home">
-          Back to top <ArrowUp size={16} />
-        </a>
-      </footer>
-      <div className="mobileContact">
-        <a href={call}>
-          <Phone size={18} />
-          Call us
-        </a>
-        <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon />
-          WhatsApp
-        </a>
-      </div>
+      <Footer />
     </div>
   );
 }

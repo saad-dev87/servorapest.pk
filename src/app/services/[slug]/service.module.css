@@ -1,0 +1,137 @@
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #516259;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.trail svg {
+  width: 14px;
+}
+.trail a:hover {
+  text-decoration: underline;
+}
+.trail span {
+  color: var(--green);
+  font-weight: 750;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  padding: 22px 0 clamp(55px, 6vw, 96px);
+}
+.intro > div:first-child {
+  padding-block: clamp(24px, 3.6vw, 72px);
+}
+.intro h1 {
+  font-size: clamp(54px, 5.8vw, 96px);
+  line-height: 1.07;
+}
+.intro em {
+  color: var(--green);
+}
+.intro p {
+  max-width: 46ch;
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.7;
+  color: #43584d;
+}
+.intro :global(.actions) {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.intro a {
+  padding-inline: 20px;
+}
+.photo {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.photo img {
+  object-fit: cover;
+  object-position: 60% center;
+}
+.guide {
+  background: var(--green);
+  color: white;
+}
+.guide > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  padding-block: clamp(44px, 5vw, 82px);
+}
+.guide h2 {
+  font-size: clamp(26px, 2.35vw, 40px);
+  letter-spacing: -0.035em;
+  margin: 22px 0 14px;
+}
+.guide svg {
+  color: var(--gold);
+  width: 35px;
+  height: 35px;
+  stroke-width: 1.5;
+}
+.guide p {
+  color: #edf2ed;
+  line-height: 1.8;
+  max-width: 57ch;
+}
+.more {
+  display: flex;
+  padding-top: 30px;
+  justify-content: flex-end;
+}
+@media (max-width: 1080px) {
+  .intro a {
+    font-size: 13px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 10px;
+  }
+  .intro > div:first-child {
+    padding: 0;
+  }
+  .intro p {
+    max-width: 62ch;
+  }
+  .photo {
+    height: clamp(230px, 60vw, 410px);
+  }
+  .intro h1 {
+    font-size: clamp(34px, 9.7vw, 70px);
+  }
+}
+@media (max-width: 700px) {
+  .trail {
+    font-size: 12px;
+    gap: 4px;
+    padding-block: 18px;
+  }
+  .intro :global(.actions) {
+    flex-wrap: nowrap;
+  }
+  .intro :global(.green) {
+    width: 46%;
+  }
+  .guide > div {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .photo {
+    border-radius: 16px;
+  }
+  .more {
+    justify-content: flex-start;
+  }
+}

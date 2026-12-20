@@ -902,3 +902,27 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+.serviceChoice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.serviceChoice a {
+  flex: 1;
+  gap: 8px;
+  border: 0;
+  justify-content: flex-start;
+}
+.serviceChoice svg {
+  flex-shrink: 0;
+}
+.serviceChoice .quickBook {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-size: 14px;
+  background: var(--green);
+  color: white;
+}

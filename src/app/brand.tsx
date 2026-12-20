@@ -1,11 +1,17 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export function Brand({ onClick }: { onClick?: () => void }) {
   return (
-    <a className="brand" href="#home" aria-label="Servora home" onClick={onClick}>
+    <Link
+      className="brand"
+      href="/#home"
+      aria-label="Servora home"
+      onClick={onClick}
+    >
       <Image src="/servora.svg" alt="" width={43} height={49} unoptimized />
       SERVORA
-    </a>
+    </Link>
   );
 }
 
