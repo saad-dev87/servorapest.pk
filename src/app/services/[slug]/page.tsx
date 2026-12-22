@@ -110,7 +110,7 @@ export default async function ServicePage({ params }: Props) {
               alt=""
               fill
               preload
-              unoptimized
+              sizes="(max-width: 900px) 90vw, 44vw"
             />
           </div>
         </section>

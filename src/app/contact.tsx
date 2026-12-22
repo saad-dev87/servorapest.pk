@@ -49,7 +49,11 @@ export function Footer({ service }: { service?: Service }) {
           Back to top <ArrowUp size={16} />
         </a>
       </footer>
-      <div className="mobileContact">
+      <div
+        className="mobileContact"
+        role="navigation"
+        aria-label="Quick contact"
+      >
         <a href={call}>
           <Phone size={18} />
           Call us

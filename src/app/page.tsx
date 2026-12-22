@@ -50,7 +50,7 @@ export default function Home() {
               src="/inspection.webp"
               alt="Illustration of a technician inspecting a wooden door frame for termite damage"
               fill
-              unoptimized
+              sizes="(max-width: 700px) 90vw, 45vw"
             />
           </div>
           <div>

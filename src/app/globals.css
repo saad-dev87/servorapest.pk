@@ -630,6 +630,7 @@ dialog::backdrop {
     --header: 72px;
   }
   .hamburger {
+    order: 1;
     display: block;
     padding: 10px;
     margin-right: -10px;
@@ -691,6 +692,9 @@ dialog::backdrop {
   }
 }
 @media (max-width: 700px) {
+  :root {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
   :root {
     --header: 68px;
   }
