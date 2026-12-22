@@ -8,6 +8,8 @@ import {
   type Service,
 } from "./business";
 
+export const googleProfile =
+  process.env.GOOGLE_BUSINESS_URL || "https://share.google/7sCyeOxlxSxKZqpKY";
 export const origin = new URL(process.env.SITE_URL || "https://servora.pk")
   .origin;
 export const serviceUrl = (name: Service) =>
@@ -62,9 +64,7 @@ export function LocalSearch({
       areaServed,
       logo: origin + "/servora.svg",
       image: origin + "/villa.webp",
-      sameAs: process.env.GOOGLE_BUSINESS_URL
-        ? [process.env.GOOGLE_BUSINESS_URL]
-        : undefined,
+      sameAs: [googleProfile],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Pest control and property care",

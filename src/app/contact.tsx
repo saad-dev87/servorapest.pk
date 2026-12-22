@@ -1,4 +1,5 @@
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { googleProfile } from "./seo";
 import { Brand, WhatsAppIcon } from "./brand";
 import {
   call,
@@ -26,6 +27,10 @@ export function Contact({ service }: { service?: Service }) {
           <a href={"mailto:" + email}>
             <Mail />
             {email}
+          </a>
+          <a href={googleProfile} target="_blank" rel="noopener noreferrer">
+            <MapPin />
+            View SERVORA on Google
           </a>
         </div>
         <Enquiry key={service} service={service} />
