@@ -1,4 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SERVORA
+
+Set these deployment variables before building. Rebuild after changes.
+
+| Variable | Value |
+| --- | --- |
+| `SITE_URL` | Public HTTPS origin for canonical URLs, sitemap and social previews. Defaults to `https://servora.pk`. |
+| `GA_MEASUREMENT_ID` | Optional Google Analytics 4 ID beginning with `G-`. Tracks contact clicks and inspection drafts. These events do not confirm a booking. |
+| `GOOGLE_SITE_VERIFICATION` | Optional Search Console HTML tag content value. |
+| `GOOGLE_BUSINESS_URL` | Optional public Google Business Profile URL for structured data. |
+
+After deployment, verify ownership in Search Console and submit `/sitemap.xml`. The inspection form opens a WhatsApp or email draft for the visitor to send.
 
 ## Getting Started
 

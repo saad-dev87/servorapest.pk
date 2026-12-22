@@ -1,4 +1,5 @@
 export const phone = "03469618293";
+export const cities = ["Rawalpindi", "Islamabad"];
 const international = "92" + phone.slice(1);
 export const call = "tel:+" + international;
 export const email = "servora.pk@gmail.com";

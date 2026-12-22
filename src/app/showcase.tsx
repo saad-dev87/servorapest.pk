@@ -14,7 +14,14 @@ import {
   X,
 } from "lucide-react";
 import { Brand, WhatsAppIcon } from "./brand";
-import { call, categories, phone, serviceSlug, whatsapp } from "./business";
+import {
+  call,
+  categories,
+  phone,
+  serviceSlug,
+  serviceWhatsApp,
+  whatsapp,
+} from "./business";
 
 const links = [
   ["Home", "home"],
@@ -27,6 +34,7 @@ const links = [
 const slides = [
   {
     image: "villa",
+    service: undefined,
     heading: "Protect what",
     accent: "matters most.",
     description:
@@ -48,7 +56,7 @@ const slides = [
       "Find out how heat proofing can help keep rooms beneath a sun-exposed roof cooler.",
     service: "Roof heat proofing",
   },
-];
+] as const;
 
 export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
   const [slide, setSlide] = useState(0);
@@ -201,7 +209,11 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
                 </a>
                 <a
                   className="btn outline"
-                  href={whatsapp()}
+                  href={
+                    current.service
+                      ? serviceWhatsApp(current.service)
+                      : whatsapp()
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                 >

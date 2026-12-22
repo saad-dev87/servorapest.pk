@@ -524,6 +524,11 @@ option {
   grid-column: 1/-1;
   width: 100%;
 }
+.emailDraft {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
 small {
   color: #dfede5;
 }

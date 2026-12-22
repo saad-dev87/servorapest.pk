@@ -3,6 +3,14 @@ import { House, ClipboardCheck, MapPin, Plus } from "lucide-react";
 import { Contact, Footer } from "./contact";
 import { TermiteLink } from "./enquiry";
 import { Showcase } from "./showcase";
+import { LocalSearch, pageMetadata } from "./seo";
+import { cities } from "./business";
+
+export const metadata = pageMetadata(
+  "SERVORA | Pest Control & Property Care in Rawalpindi and Islamabad",
+  "Request a free inspection for pest and termite control, waterproofing, heat proofing or water tank cleaning in Rawalpindi and Islamabad.",
+  "villa",
+);
 
 const questions = [
   [
@@ -30,6 +38,7 @@ const questions = [
 export default function Home() {
   return (
     <div id="home">
+      <LocalSearch questions={questions} />
       <a href="#services" className="skip">
         Skip to services
       </a>
@@ -85,6 +94,23 @@ export default function Home() {
                 We serve both cities. Share your neighbourhood on WhatsApp to
                 arrange a visit.
               </p>
+              <div className="flex flex-wrap gap-4 mt-3 text-sm font-bold underline underline-offset-4">
+                {cities.map((city) => (
+                  <a
+                    key={city}
+                    href={
+                      "https://www.google.com/maps/search/?api=1&query=" +
+                      city +
+                      "%2C+Pakistan"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={"View " + city + " on Google Maps"}
+                  >
+                    {city} ↗
+                  </a>
+                ))}
+              </div>
             </article>
           </div>
         </section>

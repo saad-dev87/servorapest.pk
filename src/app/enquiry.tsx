@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand";
-import { services, whatsapp, type Service } from "./business";
+import { cities, email, services, whatsapp, type Service } from "./business";
 import { chooseService } from "./showcase";
 
 export function TermiteLink() {
@@ -19,7 +19,7 @@ export function TermiteLink() {
 }
 
 export function Enquiry({ service }: { service?: Service }) {
-  const [link, setLink] = useState("");
+  const [draft, setDraft] = useState<{ url: string; channel: string }>();
   function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -33,12 +33,22 @@ export function Enquiry({ service }: { service?: Service }) {
     ]
       .filter(Boolean)
       .join("\n");
-    const url = whatsapp(message);
-    setLink(url);
+    const byEmail =
+      (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
+      "email";
+    const url = byEmail
+      ? "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent("Free inspection – " + text("service")) +
+        "&body=" +
+        encodeURIComponent(message)
+      : whatsapp(message);
+    setDraft({ url, channel: byEmail ? "email" : "WhatsApp" });
     window.open(url, "_blank", "noopener,noreferrer");
   }
   return (
-    <form onSubmit={request} onChange={() => setLink("")}>
+    <form onSubmit={request} onChange={() => setDraft(undefined)}>
       <label>
         Your name
         <input
@@ -56,8 +66,9 @@ export function Enquiry({ service }: { service?: Service }) {
           <option value="" disabled>
             Select city
           </option>
-          <option>Rawalpindi</option>
-          <option>Islamabad</option>
+          {cities.map((city) => (
+            <option key={city}>{city}</option>
+          ))}
         </select>
       </label>
       <label className="wide">
@@ -85,14 +96,25 @@ export function Enquiry({ service }: { service?: Service }) {
       <button className="btn gold wide">
         <WhatsAppIcon /> Continue to WhatsApp
       </button>
+      <button type="submit" value="email" className="wide emailDraft">
+        Use email instead
+      </button>
       <small className="wide" role="status">
-        {link ? (
+        {draft ? (
           <>
-            Send the message in WhatsApp to request your visit.{" "}
-            <a href={link}>Reopen WhatsApp</a>
+            Send the message in {draft.channel} to request your visit.{" "}
+            <button
+              type="button"
+              className="underline"
+              onClick={() => {
+                window.open(draft.url, "_blank", "noopener,noreferrer");
+              }}
+            >
+              Reopen {draft.channel}
+            </button>
           </>
         ) : (
-          "Review and send your request in WhatsApp. We’ll arrange a time with you there."
+          "Review and send your request in WhatsApp or your email app. We’ll arrange a time with you there."
         )}
       </small>
     </form>
