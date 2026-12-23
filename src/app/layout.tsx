@@ -3,7 +3,11 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: {
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      "PI1a1BOwuMOLaRBWNZx4kwmvCAPBbtEyK8srr-kwMJ4",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
