@@ -10,8 +10,9 @@ import {
 
 export const googleProfile =
   process.env.GOOGLE_BUSINESS_URL || "https://share.google/7sCyeOxlxSxKZqpKY";
-export const origin = new URL(process.env.SITE_URL || "https://servora.pk")
-  .origin;
+export const origin = new URL(
+  process.env.SITE_URL || "https://servorapest.netlify.app",
+).origin;
 export const serviceUrl = (name: Service) =>
   origin + "/services/" + serviceSlug(name);
 
