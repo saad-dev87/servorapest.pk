@@ -1,4 +1,5 @@
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { googleProfile } from "./seo";
 import { Brand, WhatsAppIcon } from "./brand";
 import {
   call,
@@ -27,6 +28,10 @@ export function Contact({ service }: { service?: Service }) {
             <Mail />
             {email}
           </a>
+          <a href={googleProfile} target="_blank" rel="noopener noreferrer">
+            <MapPin />
+            View SERVORA on Google
+          </a>
         </div>
         <Enquiry key={service} service={service} />
       </div>
@@ -44,7 +49,11 @@ export function Footer({ service }: { service?: Service }) {
           Back to top <ArrowUp size={16} />
         </a>
       </footer>
-      <div className="mobileContact">
+      <div
+        className="mobileContact"
+        role="navigation"
+        aria-label="Quick contact"
+      >
         <a href={call}>
           <Phone size={18} />
           Call us

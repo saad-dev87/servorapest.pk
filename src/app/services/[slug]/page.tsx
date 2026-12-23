@@ -16,6 +16,7 @@ import { serviceSlug, services, serviceWhatsApp } from "../../business";
 import { Contact, Footer } from "../../contact";
 import { Showcase } from "../../showcase";
 import { details } from "../details";
+import { LocalSearch, pageMetadata } from "../../seo";
 import styles from "./service.module.css";
 
 type Props = PageProps<"/services/[slug]">;
@@ -33,14 +34,15 @@ async function serviceFor(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = await serviceFor(params);
-  return {
-    title: name + " in Rawalpindi & Islamabad | SERVORA",
-    description:
-      "Book a free inspection for " +
+  return pageMetadata(
+    name + " in Rawalpindi & Islamabad | SERVORA",
+    "Book a free " +
       name.toLowerCase() +
-      " in Rawalpindi and Islamabad. " +
+      " inspection in Rawalpindi or Islamabad. " +
       details[name].intro,
-  };
+    details[name].image,
+    name,
+  );
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -61,6 +63,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <div id="home">
+      <LocalSearch service={name} questions={questions} />
       <a className="skip" href="#main">
         Skip to service details
       </a>
@@ -107,7 +110,7 @@ export default async function ServicePage({ params }: Props) {
               alt=""
               fill
               preload
-              unoptimized
+              sizes="(max-width: 900px) 90vw, 44vw"
             />
           </div>
         </section>

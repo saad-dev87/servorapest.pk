@@ -14,7 +14,14 @@ import {
   X,
 } from "lucide-react";
 import { Brand, WhatsAppIcon } from "./brand";
-import { call, categories, phone, serviceSlug, whatsapp } from "./business";
+import {
+  call,
+  categories,
+  phone,
+  serviceSlug,
+  serviceWhatsApp,
+  whatsapp,
+} from "./business";
 
 const links = [
   ["Home", "home"],
@@ -27,6 +34,7 @@ const links = [
 const slides = [
   {
     image: "villa",
+    service: undefined,
     heading: "Protect what",
     accent: "matters most.",
     description:
@@ -48,7 +56,7 @@ const slides = [
       "Find out how heat proofing can help keep rooms beneath a sun-exposed roof cooler.",
     service: "Roof heat proofing",
   },
-];
+] as const;
 
 export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
   const [slide, setSlide] = useState(0);
@@ -71,13 +79,19 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
       if (!header.current?.contains(event.target as Node)) closeMenu();
     }
     function escape(event: KeyboardEvent) {
-      if (event.key === "Escape") closeMenu();
+      if (event.key !== "Escape") return;
+      const toggle = header.current?.querySelector<HTMLButtonElement>(
+        "button.hamburger[aria-expanded=true], nav button[aria-expanded=true]",
+      );
+      toggle?.focus();
+      closeMenu();
     }
     function trackSection() {
       const visible = links.filter(
         ([, id]) =>
-          (document.getElementById(id)?.getBoundingClientRect().top ??
-            Infinity) <= 145,
+          (header.current?.parentElement
+            ?.querySelector("#" + id)
+            ?.getBoundingClientRect().top ?? Infinity) <= 145,
       );
       setActive(visible.at(-1)?.[1] ?? (servicePage ? "services" : "home"));
     }
@@ -112,6 +126,17 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
       >
         <div className="wrap bar">
           <Brand onClick={closeMenu} />
+          <button
+            aria-label="Toggle navigation"
+            aria-expanded={menu}
+            className="hamburger"
+            onClick={() => {
+              setMenu(!menu);
+              setDropdown(false);
+            }}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
           <nav aria-label="Main navigation" className={menu ? "expanded" : ""}>
             {links.map(([label, id]) => (
               <div key={id} className={active === id ? "active" : ""}>
@@ -153,17 +178,6 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
           <a href={call} className="btn green phone">
             <Phone size={17} /> {phone}
           </a>
-          <button
-            aria-label="Toggle navigation"
-            aria-expanded={menu}
-            className="hamburger"
-            onClick={() => {
-              setMenu(!menu);
-              setDropdown(false);
-            }}
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
         </div>
       </header>
       {!servicePage && (
@@ -174,11 +188,10 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
               className="scene"
               src={"/" + current.image + ".webp"}
               fill
-              sizes="100vw"
+              sizes="(max-width: 700px) 900px, 100vw"
               alt=""
               preload={slide === 0}
               loading={slide ? "eager" : undefined}
-              unoptimized
             />
             <div className="wrap heroInner">
               <div className="location">
@@ -201,7 +214,11 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
                 </a>
                 <a
                   className="btn outline"
-                  href={whatsapp()}
+                  href={
+                    current.service
+                      ? serviceWhatsApp(current.service)
+                      : whatsapp()
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -233,7 +250,11 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
               </div>
             </div>
           </section>
-          <section id="services" className="wrap space">
+          <section
+            id="services"
+            aria-label="Our services"
+            className="wrap space"
+          >
             <div className="sectionHead">
               <div>
                 <p className="label">What we do</p>
@@ -255,7 +276,7 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
                     height={494}
                     src={"/" + item.image + ".webp"}
                     alt=""
-                    unoptimized
+                    sizes="(max-width: 1050px) 44vw, 22vw"
                   />
                   <span>
                     {item.title} <ArrowUpRight />
@@ -331,7 +352,9 @@ export function Showcase({ servicePage = false }: { servicePage?: boolean }) {
 }
 
 export function chooseService(service?: string) {
-  const select = document.querySelector<HTMLSelectElement>("#service");
+  const select = Array.from(
+    document.querySelectorAll<HTMLSelectElement>("#service"),
+  ).find((field) => field.getClientRects().length > 0);
   if (select && service) {
     select.value = service;
     select.dispatchEvent(new Event("change", { bubbles: true }));
