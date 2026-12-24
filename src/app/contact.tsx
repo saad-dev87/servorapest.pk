@@ -7,11 +7,17 @@ import {
   phone,
   serviceWhatsApp,
   whatsapp,
-  type Service,
+  type BookingService,
 } from "./business";
 import { Enquiry } from "./enquiry";
 
-export function Contact({ service }: { service?: Service }) {
+export function Contact({
+  service,
+  city,
+}: {
+  service?: BookingService;
+  city?: string;
+}) {
   return (
     <section id="contact">
       <div className="wrap space split">
@@ -33,13 +39,19 @@ export function Contact({ service }: { service?: Service }) {
             View SERVORA on Google
           </a>
         </div>
-        <Enquiry key={service} service={service} />
+        <Enquiry key={service + "-" + city} city={city} service={service} />
       </div>
     </section>
   );
 }
 
-export function Footer({ service }: { service?: Service }) {
+export function Footer({
+  service,
+  city,
+}: {
+  service?: BookingService;
+  city?: string;
+}) {
   return (
     <>
       <footer className="wrap">
@@ -59,7 +71,7 @@ export function Footer({ service }: { service?: Service }) {
           Call us
         </a>
         <a
-          href={service ? serviceWhatsApp(service) : whatsapp()}
+          href={service ? serviceWhatsApp(service, city) : whatsapp()}
           target="_blank"
           rel="noopener noreferrer"
         >

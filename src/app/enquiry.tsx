@@ -3,7 +3,13 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand";
-import { cities, email, services, whatsapp, type Service } from "./business";
+import {
+  cities,
+  email,
+  services,
+  whatsapp,
+  type BookingService,
+} from "./business";
 import { chooseService } from "./showcase";
 
 export function TermiteLink() {
@@ -18,7 +24,13 @@ export function TermiteLink() {
   );
 }
 
-export function Enquiry({ service }: { service?: Service }) {
+export function Enquiry({
+  service,
+  city,
+}: {
+  service?: BookingService;
+  city?: string;
+}) {
   const [draft, setDraft] = useState<{ url: string; channel: string }>();
   function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,7 +74,7 @@ export function Enquiry({ service }: { service?: Service }) {
       </label>
       <label>
         City
-        <select required name="city" defaultValue="">
+        <select required name="city" defaultValue={city ?? ""}>
           <option value="" disabled>
             Select city
           </option>
@@ -79,6 +91,9 @@ export function Enquiry({ service }: { service?: Service }) {
           defaultValue={service ?? "Help me choose"}
         >
           <option>Help me choose</option>
+          {(service === "Pest control" || service === "Waterproofing") && (
+            <option>{service}</option>
+          )}
           {services.map((service) => (
             <option key={service}>{service}</option>
           ))}

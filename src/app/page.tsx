@@ -1,3 +1,4 @@
+import { Directory } from "./services/directory";
 import Image from "next/image";
 import { House, ClipboardCheck, MapPin, Plus } from "lucide-react";
 import { Contact, Footer } from "./contact";
@@ -114,6 +115,7 @@ export default function Home() {
             </article>
           </div>
         </section>
+        <Directory />
         <section id="faqs" className="wrap space split">
           <div>
             <p className="label">FAQs</p>

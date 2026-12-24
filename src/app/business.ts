@@ -59,12 +59,16 @@ export const categories = [
 export const services = categories.map((category) => category.options).flat();
 export type Service = (typeof services)[number];
 
-export function serviceSlug(name: Service) {
-  return name.toLowerCase().replaceAll(" ", "-");
+export type BookingService = Service | "Pest control" | "Waterproofing";
+export function serviceSlug(name: BookingService, city?: string) {
+  return (city ? name + "-" + city : name).toLowerCase().replaceAll(" ", "-");
 }
 
-export function serviceWhatsApp(name: Service) {
+export function serviceWhatsApp(name: BookingService, city?: string) {
   return whatsapp(
-    "Hello SERVORA, I’d like a free inspection for " + name.toLowerCase() + ".",
+    "Hello SERVORA, I’d like a free inspection for " +
+      name.toLowerCase() +
+      (city ? " in " + city : "") +
+      ".",
   );
 }

@@ -5,7 +5,7 @@ import {
   email,
   serviceSlug,
   services,
-  type Service,
+  type BookingService,
 } from "./business";
 
 export const googleProfile =
@@ -13,16 +13,17 @@ export const googleProfile =
 export const origin = new URL(
   process.env.SITE_URL || "https://servorapest.netlify.app",
 ).origin;
-export const serviceUrl = (name: Service) =>
-  origin + "/services/" + serviceSlug(name);
+export const serviceUrl = (name: BookingService, city?: string) =>
+  origin + "/services/" + serviceSlug(name, city);
 
 export function pageMetadata(
   title: string,
   description: string,
   image: string,
-  service?: Service,
+  service?: BookingService,
+  city?: string,
 ): Metadata {
-  const url = service ? serviceUrl(service) : origin + "/";
+  const url = service ? serviceUrl(service, city) : origin + "/";
   const images = [origin + "/" + image + ".webp"];
   return {
     title,
@@ -43,9 +44,11 @@ export function pageMetadata(
 
 export function LocalSearch({
   service,
+  city,
   questions,
 }: {
-  service?: Service;
+  service?: BookingService;
+  city?: string;
   questions: string[][];
 }) {
   const areaServed = cities.map((name) => ({
@@ -88,11 +91,13 @@ export function LocalSearch({
     graph.push(
       {
         "@type": "Service",
-        name: service,
+        name: city ? service + " in " + city : service,
         serviceType: service,
-        url: serviceUrl(service),
+        url: serviceUrl(service, city),
         provider,
-        areaServed,
+        areaServed: city
+          ? areaServed.filter((area) => area.name === city)
+          : areaServed,
       },
       {
         "@type": "BreadcrumbList",
@@ -112,8 +117,8 @@ export function LocalSearch({
           {
             "@type": "ListItem",
             position: 3,
-            name: service,
-            item: serviceUrl(service),
+            name: city ? service + " in " + city : service,
+            item: serviceUrl(service, city),
           },
         ],
       },

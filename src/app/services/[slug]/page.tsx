@@ -1,3 +1,5 @@
+import { Directory } from "../directory";
+import { locations } from "../locations";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,18 +24,31 @@ import styles from "./service.module.css";
 type Props = PageProps<"/services/[slug]">;
 
 export function generateStaticParams() {
-  return services.map((name) => ({ slug: serviceSlug(name) }));
+  return [
+    ...services.map((name) => ({ slug: serviceSlug(name) })),
+    ...locations.map(({ slug }) => ({ slug })),
+  ];
 }
 
 async function serviceFor(params: Props["params"]) {
   const { slug } = await params;
+  const local = locations.find((page) => page.slug === slug);
+  if (local) return { name: local.name, city: local.city, detail: local, slug };
   const name = services.find((item) => serviceSlug(item) === slug);
   if (!name) notFound();
-  return name;
+  return { name, city: undefined, detail: details[name], slug };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const name = await serviceFor(params);
+  const { name, city, detail } = await serviceFor(params);
+  if (city)
+    return pageMetadata(
+      name + " in " + city + " | SERVORA",
+      detail.intro,
+      detail.image,
+      name,
+      city,
+    );
   return pageMetadata(
     name + " in Rawalpindi & Islamabad | SERVORA",
     "Book a free " +
@@ -46,9 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Props) {
-  const name = await serviceFor(params);
-  const detail = details[name];
-  const split = name.lastIndexOf(" ");
+  const { name, city, detail, slug } = await serviceFor(params);
+  const heading = city ? name + " in " + city : name;
+  const split = heading.lastIndexOf(" ");
   const questions = [
     [detail.question, detail.answer],
     [
@@ -57,13 +72,15 @@ export default async function ServicePage({ params }: Props) {
     ],
     [
       "How do I arrange a visit?",
-      "Select your city and include your neighbourhood in the request below. Send the prepared message in WhatsApp to agree on a time, or call us directly.",
+      city
+        ? "Your city and service are already selected below. Add your neighbourhood and send the request on WhatsApp to arrange a time."
+        : "Select your city and include your neighbourhood in the request below. Send the prepared message in WhatsApp to agree on a time, or call us directly.",
     ],
   ];
 
   return (
     <div id="home">
-      <LocalSearch service={name} questions={questions} />
+      <LocalSearch service={name} city={city} questions={questions} />
       <a className="skip" href="#main">
         Skip to service details
       </a>
@@ -78,16 +95,16 @@ export default async function ServicePage({ params }: Props) {
           <ChevronRight />
           <Link href="/#services">Services</Link>
           <ChevronRight />
-          <span aria-current="page">{name}</span>
+          <span aria-current="page">{heading}</span>
         </div>
         <section className={"wrap " + styles.intro}>
           <div>
             <div className="location">
               <MapPin size={18} />
-              Rawalpindi &amp; Islamabad
+              {city ? "Free inspection" : "Rawalpindi & Islamabad"}
             </div>
             <h1>
-              {name.slice(0, split)} <em>{name.slice(split + 1)}</em>
+              {heading.slice(0, split)} <em>{heading.slice(split + 1)}</em>
             </h1>
             <p>{detail.intro}</p>
             <div className="actions">
@@ -95,7 +112,7 @@ export default async function ServicePage({ params }: Props) {
                 Book Free Inspection <ArrowUpRight size={19} />
               </a>
               <a
-                href={serviceWhatsApp(name)}
+                href={serviceWhatsApp(name, city)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn green"
@@ -145,14 +162,15 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </div>
         </section>
-        <Contact service={name} />
+        <Directory current={slug} />
+        <Contact service={name} city={city} />
         <div className={"wrap " + styles.more}>
           <Link className="textLink" href="/#services">
             Explore other services <ArrowRight size={18} />
           </Link>
         </div>
       </main>
-      <Footer service={name} />
+      <Footer service={name} city={city} />
     </div>
   );
 }
