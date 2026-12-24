@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const ga = process.env.GA_MEASUREMENT_ID;
+  const ga =
+    process.env.GA_MEASUREMENT_ID ??
+    (process.env.CONTEXT === "production" ? "G-GR5QMFZQMZ" : undefined);
   return (
     <html lang="en-PK">
       <body>

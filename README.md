@@ -5,7 +5,7 @@ Set these deployment variables before building. Rebuild after changes.
 | Variable | Value |
 | --- | --- |
 | `SITE_URL` | Public HTTPS origin for canonical URLs, sitemap and social previews. Defaults to `https://servorapest.netlify.app`. |
-| `GA_MEASUREMENT_ID` | Optional Google Analytics 4 ID beginning with `G-`. Tracks contact clicks and inspection drafts. These events do not confirm a booking. |
+| `GA_MEASUREMENT_ID` | Overrides the Netlify production default `G-GR5QMFZQMZ`. An empty value disables tracking. Contact clicks and inspection drafts do not confirm a booking. |
 | `GOOGLE_SITE_VERIFICATION` | Optional Search Console HTML tag content value. |
 | `GOOGLE_BUSINESS_URL` | Optional public Google Business Profile URL for structured data. |
 
